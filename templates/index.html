@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Harga GoFood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="bg-white p-8 rounded shadow w-96">
+    <h2 class="text-2xl font-bold mb-4">Prediksi Harga GoFood</h2>
+
+    <label class="block mb-2">Diskon (0 = Tidak, 1 = Ya)</label>
+    <input id="is_discount" type="number" min="0" max="1"
+           class="w-full border p-2 mb-4">
+
+    <label class="block mb-2">Harga Setelah Diskon</label>
+    <input id="discount_price" type="number"
+           class="w-full border p-2 mb-4">
+
+    <button onclick="predict()"
+            class="w-full bg-indigo-600 text-white p-2 rounded">
+        Submit
+    </button>
+
+    <h3 id="result" class="mt-4 text-green-600 font-semibold"></h3>
+</div>
+
+<script>
+function predict() {
+    const isDiscount = Number(document.getElementById("is_discount").value);
+    const discountPrice = Number(document.getElementById("discount_price").value);
+
+    if (isNaN(isDiscount) || isNaN(discountPrice)) {
+        document.getElementById("result").innerText = "Input tidak valid!";
+        return;
+    }
+
+    // 🔢 CONTOH MODEL REGRESI LINEAR
+    // hasil training (anggap dari Python)
+    const predictedPrice = (isDiscount * -5000) + discountPrice + 25000;
+
+    document.getElementById("result").innerText =
+        "Prediksi Harga: Rp " + Math.round(predictedPrice);
+}
+</script>
+
+</body>
+</html>
+
+
+
